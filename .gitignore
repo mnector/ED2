@@ -2,13 +2,26 @@
 *.dll
 *.bin
 *.cso
+*.pak
+*.asi
+*.addon64
+*.addon32
+*.mp4
 
-# Ignore OptiScaler specific extracted directories/binaries
+# Ignore OptiScaler and staged local runtime directories/binaries
 OptiScaler/
+AMDNR-v*/
+AMDNR-NeuralHub-*/
+_wrongGpu_stage/
 experimental_lighting/
 
 # Ignore local zip files
 *.zip
+
+# Ignore local video/prompt work files
+demo_codevideo/
+ed2_explainer_video/
+prompt_*.md
 
 # Ignore MiMoCode development files
 .mimocode/
@@ -16,3 +29,5 @@ UTF8
 target/
 *.pdb
 *.exp
+AMDNR-WrongGPU-*/
+feeder-cache/

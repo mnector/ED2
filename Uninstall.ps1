@@ -31,7 +31,10 @@ $filesToRemove = @(
     "MOCHI-SOURCE.txt",
     "SOURCE-AVAILABILITY.txt",
     "danielblnc_ATTRIBUTION.txt",
-    "nvngx.dll"
+    "nvngx.dll",
+    "AMDNRFinalImageFlow.dll",
+    "dlssnr_on_amd.ini",
+    "optiscaler.env"
 )
 
 # Check for automated backup and restore original files
@@ -70,12 +73,18 @@ foreach ($file in $filesToRemove) {
     }
 }
 
-foreach ($dirName in @('OptiScaler','FSR4Fast','AMDNR-ModelB','AMDNR-NeuralHub-080','dlssnr-amd','model-tools','Licenses')) {
+foreach ($dirName in @('OptiScaler','FSR4Fast','AMDNR-ModelB','AMDNR-NeuralHub-080','AMDNR-NeuralHub-090','dlssnr-amd','model-tools','Licenses')) {
     $dirPath = Join-Path $game $dirName
     if (Test-Path $dirPath) {
         Remove-Item -Path $dirPath -Recurse -Force -ErrorAction SilentlyContinue
         Write-Host "Removed: $dirName directory"
     }
+}
+
+$rsDir = Join-Path $game 'reshade-shaders'
+if ((Test-Path $rsDir) -and -not (Get-ChildItem -LiteralPath $rsDir -Recurse -File -ErrorAction SilentlyContinue)) {
+    Remove-Item -LiteralPath $rsDir -Recurse -Force -ErrorAction SilentlyContinue
+    Write-Host "Removed: empty reshade-shaders directory"
 }
 
 Write-Host "Uninstallation complete. Game restored to original state."

@@ -62,6 +62,25 @@ Check-Result -Name "OptiScaler.ini" -Passed (Test-Path "$GameDir\OptiScaler.ini"
 Check-Result -Name "dlssnr_amd_pass1.dll" -Passed (Test-Path "$GameDir\dlssnr_amd_pass1.dll")
 Check-Result -Name "dlssnr_on_amd_weights.bin" -Passed (Test-Path "$GameDir\dlssnr_on_amd_weights.bin")
 
+$hasMochiRuntime = Test-Path -LiteralPath "$GameDir\MochizukiNrRuntime.dll" -PathType Leaf
+$mochiWeights = @('CC_SILVER_AARDWOLD.bin','CC_SMALL_FP8.bin','CC_SILVER_AARDWOLD_OPTIMIZED.bin','CC_SILVER_AARDWOLD_OPTIMIZED_INT4.bin','dlssnr-small.bin','dlssnr.bin') |
+    Where-Object { Test-Path -LiteralPath (Join-Path $GameDir "dlssnr-amd\$_") -PathType Leaf }
+Check-Result -Name "Mochi 0.0.9 (MochizukiNrRuntime.dll + weights)" -Passed ($hasMochiRuntime -and [bool]$mochiWeights) -Message $(if ($hasMochiRuntime -and $mochiWeights) { "Weights: $($mochiWeights -join ', ')" } else { "Missing MochizukiNrRuntime.dll or dlssnr-amd neural weights" })
+$hasSmallFp8 = Test-Path -LiteralPath "$GameDir\dlssnr-amd\CC_SMALL_FP8.bin" -PathType Leaf
+Check-Result -Name "Mochi CC_SMALL_FP8 model" -Passed $hasSmallFp8
+
+$hasLmxxf = (Test-Path -LiteralPath "$GameDir\LmxxfNrRuntime.dll" -PathType Leaf) -and (Test-Path -LiteralPath "$GameDir\LmxxfNrRuntime.pak" -PathType Leaf)
+Check-Result -Name "Lmxxf (LmxxfNrRuntime.dll + .pak)" -Passed $hasLmxxf -Message $(if ($hasLmxxf) { "present" } else { "Missing LmxxfNrRuntime.dll/.pak" })
+
+foreach ($ver in @('080','090')) {
+    $hasDanielHost = Test-Path -LiteralPath "$GameDir\AMDNR-NeuralHub-$ver\neuralhub_host.dll" -PathType Leaf
+    $hasDanielNr   = Test-Path -LiteralPath "$GameDir\AMDNR-NeuralHub-$ver\data\nvngx_dlssnr.dll" -PathType Leaf
+    Check-Result -Name "Daniel 0.$($ver.Substring(1,1)).0 (AMDNR-NeuralHub-$ver)" -Passed ($hasDanielHost -and $hasDanielNr) -Message $(if ($hasDanielHost -and $hasDanielNr) { "neuralhub_host.dll + data\nvngx_dlssnr.dll present" } else { "Missing AMDNR-NeuralHub-$ver\neuralhub_host.dll or data\nvngx_dlssnr.dll" })
+}
+
+$rsInstalled = (Test-Path -LiteralPath "$GameDir\dlss5-feed.addon64" -PathType Leaf) -and (Test-Path -LiteralPath "$GameDir\ReShade.ini" -PathType Leaf)
+Write-Host "  [INFO] ReShade + DLSS5-Feeder: $(if ($rsInstalled) { 'installed' } else { 'not installed (only needed when the game has no native DLSS/FSR/XeSS)' })" -ForegroundColor Gray
+
 $rogueNvngx = Join-Path $GameDir 'nvngx.dll'
 $hasRogueNvngx = $false
 if (Test-Path -LiteralPath $rogueNvngx) {

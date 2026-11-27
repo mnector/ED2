@@ -19,6 +19,15 @@ Envy-Diamond-2 unlocks the true power of DLSS and OptiScaler features on AMD har
 
 ---
 
+## 🚀 What's New (Latest-Everything Installer, Smart ReShade)
+
+- **🆕 Always-latest NR stack:** `Setup.Install.ps1` pulls the newest **AMDNR (`0.3.5.8.28`+)** release with **Mochi 0.0.9** (`CC_SILVER_AARDWOLD` + `CC_SMALL_FP8` + optimized/INT4), **lmxxf 0.4.6.x**, **Daniel 0.6.0**, **Daniel 0.8.0** and **Daniel 0.9.0** (`AMDNR-NeuralHub-090`, extracted from the official `NeuralHub_v*_setup.exe` without running it). All files and sub-folders of the release are installed, so new versions need no script change (SHA-256 verified against `SHA256SUMS.txt`).
+- **🎨 ReShade only when needed:** `-ReShadeMode auto` (default) skips ReShade + DLSS5-Feeder if the game already ships DLSS/FSR/XeSS (or already has ReShade); installs them (ReShade 6.8.0 as `dxgi.dll`, OptiScaler as `winmm.dll`) when it does not. Force with `-ReShadeMode always|never` or the GUI drop-down; `Setup.Feeder.ps1` always forces it on. Put `ReShade64.dll` + `DLSS5-Feeder-*.zip` in `feeder-cache\` (or `%LOCALAPPDATA%\DLSS5-Feeder\downloads`).
+- **Opt-ins:** `-SkipDaniel080`, `-SkipDaniel090`, `-SkipAnrFg`, `-IncludeWrongGpu`. Daniel `0.8.0`/`0.9.0` stay selectable from the OptiScaler menu even when Mochi is the active backend.
+- **Note:** Daniel hosts hook D3D12 directly; with ReShade 6.8.0 active they may need AMDNR-side fixes, so `auto` prefers Mochi.
+
+---
+
 ## 🚀 What's New in v1.0.5+ (Online Installer, ANR FG Included & R22+ Support)
 
 - **⚡ Apex Neural Rendering (`ANR FG`) Included Out-of-the-Box:** `Setup.Install.ps1` now automatically fetches the latest official **[apex-compute/ANR](https://github.com/apex-compute/ANR)** Frame Generation addon (`anr-fg-*-addon.zip`), verifies its **SHA-256** checksum against `SHA256SUMS.txt`, installs it under `OptiScaler\custom\Apex Neural Rendering FG`, and sets `[FrameGen] FGInput=nvngxfg` & `FGNvngxReplacement=Apex Neural Rendering FG` so you get **DLSS 5 visuals (AMD-NR)** + **Vulkan neural Frame Generation (ANR FG)** in one click (verified on RDNA 4 in *GTA V Enhanced*; pass `-SkipAnrFg` if you want to opt out, and RE Engine keeps RTX 3090 isolation).
